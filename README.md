@@ -2,6 +2,8 @@
 
 A Manifest V3 Chrome extension that replaces the New Tab page with a refined, frosted-glass shortcut launcher and productivity workspace.
 
+![Tabio New Tab Preview](store-assets/screenshot-1-home.png)
+
 ## Features
 
 - Unlimited shortcuts with drag-and-drop ordering and middle-click to open in a new tab
@@ -37,4 +39,5 @@ Open a new tab after loading it.
 - `newtab.html` — New Tab workspace, floating Customize side panel, and Focus drawer.
 - `styles.css` — Layered glassmorphism, animations, themes, typography, and responsive layouts.
 - `app.js` — State storage/migration, shortcuts, groups, settings, weather, tasks, notes, import/export, and search.
+- `focus-overlay.js` — Shadow-DOM Focus drawer (Tasks & Notes) accessible on websites.
 - `assets/icon-*.png` — Extension icons.
