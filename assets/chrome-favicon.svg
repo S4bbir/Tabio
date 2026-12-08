@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .c { fill: #5f6368; }
+    @media (prefers-color-scheme: dark) {
+      .c { fill: #c4c7c5; }
+    }
+  </style>
+  <defs>
+    <mask id="cut">
+      <rect width="48" height="48" fill="#ffffff"/>
+      <circle cx="24" cy="24" r="10.2" fill="#000000"/>
+      <path d="M24 14.5H46M32.23 28.75L21.23 47.8M15.77 28.75L4.77 9.7" stroke="#000000" stroke-width="3.2" stroke-linecap="butt"/>
+    </mask>
+  </defs>
+  <circle class="c" cx="24" cy="24" r="21" mask="url(#cut)"/>
+  <circle class="c" cx="24" cy="24" r="6.8"/>
+</svg>

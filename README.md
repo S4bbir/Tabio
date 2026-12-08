@@ -1,32 +1,24 @@
-# ShortcutX
+# Tabio
 
-A Manifest V3 Chrome extension that replaces the New Tab page with a highly customizable shortcut launcher.
+A Manifest V3 Chrome extension that replaces the New Tab page with a refined, frosted-glass shortcut launcher and productivity workspace.
 
 ## Features
 
-- Unlimited shortcuts with drag-and-drop ordering
-- Google-style circular shortcut layout
+- Unlimited shortcuts with drag-and-drop ordering and middle-click to open in a new tab
+- Circular, rounded, or square glassmorphic shortcut tiles with brand-aware tinting
 - Starter shortcuts for Google, YouTube, Facebook, LinkedIn, ChatGPT, and Email
-- New shortcuts open in the same tab by default
-- Local profile popup with username display and optional uploaded avatar
-- Automatic favicons, text icons, custom image URL icons, or uploaded local icon images
-- Default shortcut colors that match common site/icon brands, with manual overrides
-- Saved groups with add, rename, and delete controls
-- Optional group tabs and shortcut sorting
-- Custom columns, icon size, spacing, shape, labels, and page position
-- Optional clock and editable top links
-- Left, center, or right clock alignment
-- Dark, light, or system theme
-- Round color pickers with visible color names
-- Accent color, background color, background presets, uploaded/URL background images, and dim overlay
-- Adjustable wallpaper dim level
-- Automatic text contrast for uploaded background images
-- JSON export/import backup
-- Chrome storage with `localStorage` fallback for local preview
-- Persistent tasks and autosaving sticky-note cards
-- Edge-hover Tasks and Notes drawer on the ShortcutX New Tab page
-- Google search bar with exact shortcut matching
-- Cached local weather from Open-Meteo, using a chosen city or browser location
+- Local profile popover with custom username and uploaded avatar
+- Automatic favicons, text badges, custom image URLs, or uploaded local icon images
+- Smart brand color suggestions with manual overrides and one-click reset
+- Saved groups with add, rename, delete, optional group tabs, and A–Z sorting
+- Custom columns, icon size, spacing, shape, labels, and center/top page position
+- Optional live clock (12h/24h, left/center/right alignment) and editable top links
+- Dark, light, or system theme with automatic wallpaper luminance contrast detection
+- Round color pickers with visible color names, curated presets, wallpaper upload/URL, and adjustable dim level
+- Floating Focus drawer (left-edge hover or toolbar button) with persistent Tasks and autosaving sticky Notes
+- Google search bar with exact shortcut matching (`Ctrl/Cmd + K`)
+- Cached local weather from Open-Meteo using a chosen city or browser location
+- JSON export/import backup and Chrome storage with `localStorage` fallback (plus automatic migration from legacy ShortcutX data)
 
 ## Load In Chrome
 
@@ -35,14 +27,14 @@ A Manifest V3 Chrome extension that replaces the New Tab page with a highly cust
 3. Click **Load unpacked**.
 4. Select this folder:
 
-   `\ShortcutX`
+   `Tabio`
 
 Open a new tab after loading it.
 
 ## Files
 
-- `manifest.json` registers the Manifest V3 extension and New Tab override.
-- `newtab.html` contains the New Tab page shell and settings panel.
-- `styles.css` controls the responsive launcher UI and themes.
-- `app.js` handles storage, shortcuts, groups, settings, import/export, and search.
-- `assets/icon-*.png` are extension icons.
+- `manifest.json` — Registers the Manifest V3 extension and New Tab override.
+- `newtab.html` — New Tab workspace, floating Customize side panel, and Focus drawer.
+- `styles.css` — Layered glassmorphism, animations, themes, typography, and responsive layouts.
+- `app.js` — State storage/migration, shortcuts, groups, settings, weather, tasks, notes, import/export, and search.
+- `assets/icon-*.png` — Extension icons.

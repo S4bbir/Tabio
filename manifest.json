@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ShortcutX",
-  "description": "A customizable New Tab shortcut launcher with quick links, favicons, themes, layout controls, groups, and backups.",
-  "version": "2.0",
+  "name": "Tabio",
+  "description": "A modern, customizable New Tab launcher with quick shortcuts, frosted glass UI, themes, groups, weather, tasks, notes, and backups.",
+  "version": "2.1.0",
   "icons": {
     "16": "assets/icon-16.png",
     "32": "assets/icon-32.png",
@@ -20,8 +20,21 @@
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "focus-overlay.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
   "action": {
-    "default_title": "ShortcutX",
+    "default_title": "Tabio",
     "default_icon": {
       "16": "assets/icon-16.png",
       "32": "assets/icon-32.png",
@@ -30,6 +43,6 @@
     }
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: http: https:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com;"
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: http: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com;"
   }
 }

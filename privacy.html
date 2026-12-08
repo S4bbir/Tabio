@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy — Tabio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080c12;
+        --surface: rgba(20, 25, 35, 0.78);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f8fafc;
+        --muted: #9ca8b8;
+        --accent: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(640px circle at 18% 8%, rgba(52, 211, 153, 0.12), transparent 65%),
+          radial-gradient(620px circle at 85% 22%, rgba(56, 189, 248, 0.08), transparent 68%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        width: min(100% - 32px, 780px);
+        margin: 48px auto 72px;
+      }
+
+      .card {
+        padding: clamp(24px, 5vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 64px rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(24px);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 12px;
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 14px 0 6px;
+        font-size: clamp(1.9rem, 4vw, 2.4rem);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .updated {
+        margin: 0 0 28px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      h2 {
+        margin: 30px 0 10px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 1.18rem;
+        letter-spacing: -0.015em;
+      }
+
+      p,
+      li {
+        color: #d6dfea;
+      }
+
+      ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      code {
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        font-size: 0.88em;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      footer {
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <article class="card">
+        <span class="eyebrow">Tabio Chrome Extension</span>
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 8, 2026</p>
+
+        <p>
+          Tabio is built to respect your privacy. We do not collect, store, track, sell, or share your personal data on any developer-owned servers. All of your shortcuts, preferences, tasks, and notes stay locally on your device.
+        </p>
+
+        <h2>1. Data Stored Locally on Your Device</h2>
+        <p>Tabio uses Chrome's local storage API (<code>chrome.storage.local</code>) strictly to save your personal configuration on your browser:</p>
+        <ul>
+          <li>Shortcuts, groups, custom labels, colors, and uploaded icon or wallpaper images</li>
+          <li>Optional local display name and uploaded profile photo</li>
+          <li>Layout, theme, solid/gradient background, clock, and top-link settings</li>
+          <li>Tasks and quick notes saved in the Focus panel</li>
+          <li>Cached local weather results (refreshed up to once every 30 minutes when enabled)</li>
+        </ul>
+        <p>None of this data is transmitted to Tabio developers or any third-party analytics service.</p>
+
+        <h2>2. Optional Weather &amp; Geolocation</h2>
+        <p>The Weather widget is completely optional and inactive until you configure a location:</p>
+        <ul>
+          <li><strong>City search</strong>: If you type a city name and click <em>Use city</em>, Tabio sends that city name to Open-Meteo's geocoding API (<code>geocoding-api.open-meteo.com</code>) to resolve coordinates.</li>
+          <li><strong>Current location</strong>: If you explicitly click <em>Use my current location</em>, Chrome requests your browser geolocation permission. Coordinates are sent only to Open-Meteo's forecast API (<code>api.open-meteo.com</code>) to retrieve weather data.</li>
+          <li>Host permissions for Open-Meteo are requested optionally only when you enable weather.</li>
+        </ul>
+
+        <h2>3. Website Favicons &amp; Fonts</h2>
+        <ul>
+          <li>When a shortcut uses automatic favicons, Chrome loads the site's favicon via Google's public favicon endpoint (<code>https://www.google.com/s2/favicons</code>) using the shortcut's domain name.</li>
+          <li>Typography on the New Tab page optionally loads web fonts from Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>).</li>
+        </ul>
+
+        <h2>4. Website Focus Panel (Content Script)</h2>
+        <p>
+          Tabio includes an optional Focus panel (Tasks &amp; Notes) accessible from the left edge of websites you visit. This content script runs inside an isolated Shadow DOM solely to display your locally stored tasks and notes. It <strong>never</strong> reads, inspects, logs, or transmits webpage content, form inputs, cookies, or your browsing history. You can disable it anytime under <strong>Customize → Layout → Show Focus panel on websites</strong>.
+        </p>
+
+        <h2>5. No Tracking, Ads, or Data Selling</h2>
+        <p>Tabio contains no analytics trackers, no advertising SDKs, and no remote executable code. We never sell or transfer user data to third parties.</p>
+
+        <h2>6. Your Control Over Your Data</h2>
+        <ul>
+          <li><strong>Export / Import</strong>: Export or restore a JSON backup of your local Tabio state anytime under <strong>Backup</strong>.</li>
+          <li><strong>Delete / Reset</strong>: Clear all saved data immediately via <strong>Backup → Reset all Tabio data</strong>, or uninstall the extension to remove its local Chrome storage.</li>
+        </ul>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>If Tabio's privacy practices change in a future update, this page will be updated with a new revision date.</p>
+
+        <footer>
+          Tabio — Chrome New Tab Launcher &amp; Focus Workspace
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

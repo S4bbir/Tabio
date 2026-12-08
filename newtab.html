@@ -4,39 +4,50 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>New Tab</title>
+    <link rel="icon" type="image/svg+xml" href="assets/chrome-favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <div class="background-layer" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
 
     <div class="app-shell">
       <header class="topbar">
         <div class="profile-area">
-          <button class="brand" id="profileButton" type="button" aria-label="Edit profile" aria-haspopup="dialog" aria-expanded="false">
-            <span class="brand-mark" id="profileAvatar" aria-hidden="true">X</span>
-            <span>
-              <strong id="brandName">ShortcutX</strong>
+          <button class="brand" id="profileButton" type="button" aria-label="Edit Tabio profile" aria-haspopup="dialog" aria-expanded="false">
+            <span class="brand-mark has-image" id="profileAvatar" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+            <span class="brand-copy">
+              <strong id="brandName">Tabio</strong>
               <small id="shortcutCount">0 shortcuts</small>
             </span>
           </button>
 
           <div class="profile-popover" id="profilePopover" role="dialog" aria-label="Profile" hidden>
             <form class="profile-form" id="profileForm">
-              <strong>Profile</strong>
-              <label class="field">
-                <span>Username</span>
-                <input id="profileUsernameInput" type="text" maxlength="28" autocomplete="name" placeholder="Username">
-              </label>
+              <div class="popover-header">
+                <strong>Profile</strong>
+                <span class="popover-subtitle">Personalize your New Tab header</span>
+              </div>
               <div class="profile-preview">
-                <span class="profile-avatar-large" id="profilePreviewAvatar" aria-hidden="true">X</span>
-                <span id="profileImageStatus">Letter avatar</span>
+                <span class="profile-avatar-large has-image" id="profilePreviewAvatar" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+                <div class="profile-preview-meta">
+                  <span id="profileImageStatus">Tabio logo</span>
+                  <small>Any image — auto-resized to fit</small>
+                </div>
               </div>
-              <div class="panel-actions stacked">
-                <button class="primary-button" type="submit">Save profile</button>
-                <button class="secondary-button" id="uploadProfileImageButton" type="button">Upload image</button>
-                <button class="secondary-button" id="clearProfileImageButton" type="button">Remove image</button>
-                <input id="profileImageFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <label class="field" for="profileUsernameInput">
+                <span class="field-label">Display name</span>
+                <input id="profileUsernameInput" type="text" maxlength="28" autocomplete="name" placeholder="Tabio">
+              </label>
+              <div class="profile-upload-row">
+                <label class="secondary-button file-upload-label" id="uploadProfileImageButton" for="profileImageFileInput" role="button" tabindex="0">Upload photo</label>
+                <button class="secondary-button" id="clearProfileImageButton" type="button">Remove</button>
               </div>
+              <input id="profileImageFileInput" class="visually-hidden" type="file" accept="image/*" tabindex="-1">
+              <button class="primary-button full-width" type="submit">Save profile</button>
             </form>
           </div>
         </div>
@@ -48,26 +59,30 @@
           </nav>
 
           <nav class="toolbar" aria-label="Page tools">
-            <button class="icon-button" id="addShortcutButton" type="button" title="Add shortcut" aria-label="Add shortcut"></button>
-            <button class="icon-button" id="openSettingsButton" type="button" title="Customize" aria-label="Customize"></button>
+            <button class="icon-button" id="openOrganizerButton" type="button" title="Focus — Tasks &amp; Notes" aria-label="Open Tasks and Notes"></button>
+            <button class="icon-button" id="addShortcutButton" type="button" title="Add shortcut (Ctrl+N)" aria-label="Add shortcut"></button>
+            <button class="icon-button" id="openSettingsButton" type="button" title="Customize Tabio" aria-label="Customize"></button>
           </nav>
         </div>
       </header>
 
       <main class="main-view">
-        <section class="clock-area" aria-label="Clock">
+        <section class="clock-area" aria-label="Clock and search">
           <div class="time-block" id="timeBlock">
             <time id="clockText">00:00</time>
             <span id="dateText">Today</span>
           </div>
+
           <button class="weather-widget" id="weatherWidget" type="button" title="Set a weather location">
             <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
             <span id="weatherText">Set weather location</span>
           </button>
+
           <form class="search-box" id="searchForm" autocomplete="off">
             <label class="visually-hidden" for="searchInput">Search the web or your shortcuts</label>
             <span class="search-icon" id="searchIcon" aria-hidden="true"></span>
-            <input id="searchInput" name="q" type="search" placeholder="Search the web...">
+            <input id="searchInput" name="q" type="search" placeholder="Search the web or type a shortcut...">
+            <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
           </form>
         </section>
 
@@ -75,107 +90,115 @@
           <div class="section-bar" id="sectionBar">
             <div class="group-tabs" id="groupTabs" role="tablist" aria-label="Shortcut groups"></div>
             <div class="section-actions">
-              <button class="text-button" id="sortButton" type="button">Sort</button>
+              <button class="text-button" id="sortButton" type="button" title="Sort visible shortcuts A to Z">Sort A–Z</button>
             </div>
           </div>
 
           <div class="shortcut-grid" id="shortcutGrid" aria-live="polite"></div>
           <div class="empty-state" id="emptyState" hidden>
-            <strong>No shortcuts here</strong>
-            <span>Add one or switch groups.</span>
+            <strong>No shortcuts in this group</strong>
+            <span>Add a new shortcut or switch to another group.</span>
             <button class="primary-button" id="emptyAddButton" type="button">Add shortcut</button>
           </div>
         </section>
       </main>
     </div>
 
-    <div class="organizer-edge-trigger" id="organizerEdgeTrigger" aria-hidden="true"></div>
+    <div class="organizer-edge-trigger" id="organizerEdgeTrigger" aria-hidden="true">
+      <span class="edge-pill"></span>
+    </div>
 
     <div class="panel-scrim" id="panelScrim" hidden></div>
-    <aside class="side-panel" id="sidePanel" aria-hidden="true" aria-label="ShortcutX tools">
+    <aside class="side-panel" id="sidePanel" aria-hidden="true" aria-label="Tabio tools" inert>
       <div class="panel-header">
-        <div>
+        <div class="panel-heading">
           <strong id="panelTitle">Shortcut</strong>
           <span id="panelSubtitle">Add or edit one tile.</span>
         </div>
-        <button class="icon-button" id="closePanelButton" type="button" title="Close" aria-label="Close"></button>
+        <button class="icon-button panel-close" id="closePanelButton" type="button" title="Close (Esc)" aria-label="Close"></button>
       </div>
 
       <div class="panel-tabs" role="tablist" aria-label="Editor tabs">
-        <button class="panel-tab is-active" id="shortcutTab" type="button" data-panel-tab="shortcut">Shortcut</button>
-        <button class="panel-tab" id="customizeTab" type="button" data-panel-tab="customize">Customize</button>
-        <button class="panel-tab" id="backupTab" type="button" data-panel-tab="backup">Backup</button>
+        <button class="panel-tab is-active" id="shortcutTab" type="button" role="tab" aria-selected="true" data-panel-tab="shortcut">Shortcut</button>
+        <button class="panel-tab" id="customizeTab" type="button" role="tab" aria-selected="false" data-panel-tab="customize">Customize</button>
+        <button class="panel-tab" id="backupTab" type="button" role="tab" aria-selected="false" data-panel-tab="backup">Backup</button>
       </div>
 
       <div class="panel-body">
         <form class="panel-view is-active" id="shortcutForm" data-panel-view="shortcut">
           <input type="hidden" id="shortcutId">
 
-          <label class="field">
-            <span>Title</span>
-            <input id="titleInput" type="text" maxlength="42" placeholder="GitHub">
-          </label>
-
-          <label class="field">
-            <span>URL</span>
-            <input id="urlInput" type="text" inputmode="url" placeholder="github.com">
-          </label>
-
-          <div class="field-row">
-            <label class="field">
-              <span>Group</span>
-              <input id="groupInput" type="text" maxlength="28" placeholder="Work" list="groupOptions">
-              <datalist id="groupOptions"></datalist>
+          <div class="settings-section">
+            <strong class="section-heading">Destination</strong>
+            <label class="field" for="titleInput">
+              <span class="field-label">Title</span>
+              <input id="titleInput" type="text" maxlength="42" placeholder="GitHub">
             </label>
 
-            <label class="field">
-              <span>Icon</span>
+            <label class="field" for="urlInput">
+              <span class="field-label">URL</span>
+              <input id="urlInput" type="text" inputmode="url" placeholder="github.com">
+            </label>
+
+            <div class="field-row">
+              <label class="field" for="groupInput">
+                <span class="field-label">Group</span>
+                <input id="groupInput" type="text" maxlength="28" placeholder="Work" list="groupOptions">
+                <datalist id="groupOptions"></datalist>
+              </label>
+
+              <label class="field" for="openModeInput">
+                <span class="field-label">Open in</span>
+                <select id="openModeInput">
+                  <option value="same" selected>Same tab</option>
+                  <option value="new">New tab</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <strong class="section-heading">Visuals</strong>
+            <label class="field" for="iconTypeInput">
+              <span class="field-label">Icon source</span>
               <select id="iconTypeInput">
-                <option value="auto">Favicon</option>
-                <option value="text">Text</option>
-                <option value="image">Image URL</option>
+                <option value="auto">Automatic favicon</option>
+                <option value="text">Text monogram</option>
+                <option value="image">Custom image</option>
               </select>
             </label>
-          </div>
 
-          <label class="field" id="iconTextField">
-            <span>Icon text</span>
-            <input id="iconInput" type="text" maxlength="4" placeholder="GH">
-          </label>
+            <label class="field" id="iconTextField" for="iconInput">
+              <span class="field-label">Monogram text</span>
+              <input id="iconInput" type="text" maxlength="4" placeholder="GH">
+            </label>
 
-          <div class="field" id="iconImageField" hidden>
-            <span>Icon image URL</span>
-            <input id="iconImageInput" type="text" inputmode="url" placeholder="https://...">
-            <button class="secondary-button" id="uploadIconImageButton" type="button">Upload local icon image</button>
-            <button class="secondary-button" id="clearIconImageButton" type="button">Clear icon image</button>
-            <input id="iconImageFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-          </div>
+            <div class="field" id="iconImageField" hidden>
+              <label class="field-label" for="iconImageInput">Icon image URL</label>
+              <input id="iconImageInput" type="text" inputmode="url" placeholder="https://...">
+              <div class="button-pair">
+                <label class="secondary-button file-upload-label" id="uploadIconImageButton" for="iconImageFileInput" role="button" tabindex="0">Upload image</label>
+                <button class="secondary-button" id="clearIconImageButton" type="button">Clear</button>
+              </div>
+              <input id="iconImageFileInput" class="visually-hidden" type="file" accept="image/*" tabindex="-1">
+            </div>
 
-          <div class="field-row">
-            <label class="field">
-              <span>Color</span>
+            <div class="field">
+              <label class="field-label" for="colorInput">Accent tint</label>
               <div class="color-control shortcut-form-color-control">
                 <input id="colorInput" type="color" value="#3b82f6">
                 <output id="colorNameOutput" for="colorInput">Blue</output>
-                <button class="secondary-button color-default-button" id="defaultColorButton" type="button">Default</button>
+                <button class="secondary-button color-default-button" id="defaultColorButton" type="button">Auto</button>
               </div>
-            </label>
+            </div>
 
-            <label class="field">
-              <span>Open</span>
-              <select id="openModeInput">
-                <option value="same" selected>Same tab</option>
-                <option value="new">New tab</option>
-              </select>
+            <label class="field" for="noteInput">
+              <span class="field-label">Note</span>
+              <textarea id="noteInput" maxlength="96" rows="2" placeholder="Optional description"></textarea>
             </label>
           </div>
 
-          <label class="field">
-            <span>Note</span>
-            <textarea id="noteInput" maxlength="96" rows="3" placeholder="Optional"></textarea>
-          </label>
-
-          <div class="panel-actions">
+          <div class="panel-actions sticky-actions">
             <button class="primary-button" id="saveShortcutButton" type="submit">Save shortcut</button>
             <button class="danger-button" id="deleteShortcutButton" type="button" hidden>Delete</button>
           </div>
@@ -183,34 +206,34 @@
 
         <form class="panel-view" id="customizeForm" data-panel-view="customize">
           <div class="settings-section">
-            <strong>Layout</strong>
+            <strong class="section-heading">Layout</strong>
             <div class="field-row range-row">
-              <label class="field">
-                <span>Columns</span>
+              <label class="field" for="columnsInput">
+                <span class="field-label">Columns</span>
                 <input id="columnsInput" type="range" min="4" max="24" step="1">
               </label>
-              <output class="range-output" id="columnsOutput">18</output>
+              <input class="range-output" id="columnsOutput" type="number" min="4" max="24" step="1" value="20" inputmode="numeric" aria-label="Columns value">
             </div>
 
             <div class="field-row range-row">
-              <label class="field">
-                <span>Icon size</span>
-                <input id="iconSizeInput" type="range" min="44" max="86" step="2">
+              <label class="field" for="iconSizeInput">
+                <span class="field-label">Icon size</span>
+                <input id="iconSizeInput" type="range" min="44" max="86" step="1">
               </label>
-              <output class="range-output" id="iconSizeOutput">62</output>
+              <input class="range-output" id="iconSizeOutput" type="number" min="44" max="86" step="1" value="62" inputmode="numeric" aria-label="Icon size value">
             </div>
 
             <div class="field-row range-row">
-              <label class="field">
-                <span>Spacing</span>
-                <input id="gridGapInput" type="range" min="8" max="34" step="2">
+              <label class="field" for="gridGapInput">
+                <span class="field-label">Spacing</span>
+                <input id="gridGapInput" type="range" min="8" max="34" step="1">
               </label>
-              <output class="range-output" id="gridGapOutput">18</output>
+              <input class="range-output" id="gridGapOutput" type="number" min="8" max="34" step="1" value="18" inputmode="numeric" aria-label="Spacing value">
             </div>
 
             <div class="field-row">
-              <label class="field">
-                <span>Shape</span>
+              <label class="field" for="tileShapeInput">
+                <span class="field-label">Tile shape</span>
                 <select id="tileShapeInput">
                   <option value="circle">Circle</option>
                   <option value="rounded">Rounded</option>
@@ -218,8 +241,8 @@
                 </select>
               </label>
 
-              <label class="field">
-                <span>Position</span>
+              <label class="field" for="layoutInput">
+                <span class="field-label">Position</span>
                 <select id="layoutInput">
                   <option value="center">Center</option>
                   <option value="top">Top</option>
@@ -227,26 +250,28 @@
               </label>
             </div>
 
-            <label class="switch-field">
-              <input id="labelsInput" type="checkbox">
-              <span>Show labels</span>
-            </label>
+            <div class="switch-group">
+              <label class="switch-field" for="labelsInput">
+                <span>Show labels</span>
+                <input class="toggle-switch" id="labelsInput" type="checkbox">
+              </label>
 
-            <label class="switch-field">
-              <input id="clockInput" type="checkbox">
-              <span>Show clock</span>
-            </label>
+              <label class="switch-field" for="clockInput">
+                <span>Show clock</span>
+                <input class="toggle-switch" id="clockInput" type="checkbox">
+              </label>
+            </div>
 
             <div class="field-row" id="clockFormatRow">
-              <label class="field">
-                <span>Clock format</span>
+              <label class="field" for="clockFormatInput">
+                <span class="field-label">Clock format</span>
                 <select id="clockFormatInput">
                   <option value="12">12-hour</option>
                   <option value="24">24-hour</option>
                 </select>
               </label>
-              <label class="field">
-                <span>Clock alignment</span>
+              <label class="field" for="clockAlignmentInput">
+                <span class="field-label">Alignment</span>
                 <select id="clockAlignmentInput">
                   <option value="left">Left</option>
                   <option value="center">Center</option>
@@ -255,42 +280,49 @@
               </label>
             </div>
 
-            <label class="switch-field">
-              <input id="showGroupsInput" type="checkbox">
-              <span>Show groups</span>
-            </label>
+            <div class="switch-group">
+              <label class="switch-field" for="showGroupsInput">
+                <span>Show group tabs</span>
+                <input class="toggle-switch" id="showGroupsInput" type="checkbox">
+              </label>
+
+              <label class="switch-field" for="focusOnWebsitesInput">
+                <span>Show Focus panel on websites</span>
+                <input class="toggle-switch" id="focusOnWebsitesInput" type="checkbox">
+              </label>
+            </div>
           </div>
 
           <div class="settings-section">
-            <strong>Groups</strong>
+            <strong class="section-heading">Groups</strong>
             <div class="field-row group-command-row">
-              <label class="field">
-                <span>New group</span>
+              <label class="field" for="groupNameInput">
+                <span class="field-label">New group</span>
                 <input id="groupNameInput" type="text" maxlength="28" placeholder="Work">
               </label>
               <button class="secondary-button" id="addGroupButton" type="button">Add</button>
             </div>
 
-            <label class="field">
-              <span>Manage group</span>
+            <label class="field" for="groupManageSelect">
+              <span class="field-label">Manage group</span>
               <select id="groupManageSelect"></select>
             </label>
 
             <div class="field-row group-command-row">
-              <label class="field">
-                <span>Rename to</span>
+              <label class="field" for="renameGroupInput">
+                <span class="field-label">Rename to</span>
                 <input id="renameGroupInput" type="text" maxlength="28" placeholder="New name">
               </label>
               <button class="secondary-button" id="renameGroupButton" type="button">Rename</button>
             </div>
 
-            <button class="danger-button" id="deleteGroupButton" type="button">Delete selected group</button>
+            <button class="danger-button full-width" id="deleteGroupButton" type="button">Delete selected group</button>
           </div>
 
           <div class="settings-section">
-            <strong>Appearance</strong>
-            <label class="field">
-              <span>Theme</span>
+            <strong class="section-heading">Appearance</strong>
+            <label class="field" for="themeInput">
+              <span class="field-label">Theme</span>
               <select id="themeInput">
                 <option value="system">System</option>
                 <option value="light">Light</option>
@@ -298,161 +330,281 @@
               </select>
             </label>
 
-            <div class="field-row">
-              <label class="field">
-                <span>Accent</span>
+            <div class="field">
+              <span class="field-label">Background style</span>
+              <div class="segmented-control" id="backgroundTypeControl" role="tablist" aria-label="Background style">
+                <button class="segmented-option is-active" id="bgTypeSolidButton" type="button" role="tab" aria-selected="true" data-bg-type="solid">Solid</button>
+                <button class="segmented-option" id="bgTypeGradientButton" type="button" role="tab" aria-selected="false" data-bg-type="gradient">Gradient</button>
+              </div>
+            </div>
+
+            <div class="field-row equal-row" id="solidColorRow">
+              <div class="field">
+                <label class="field-label" for="accentInput">Accent</label>
                 <div class="color-control">
                   <input id="accentInput" type="color">
                   <output id="accentNameOutput" for="accentInput">White</output>
                 </div>
-              </label>
-              <label class="field">
-                <span>Background</span>
-                <div class="color-control background-color-control">
+              </div>
+              <div class="field" id="solidBackgroundField">
+                <label class="field-label" for="backgroundInput">Background</label>
+                <div class="color-control">
                   <input id="backgroundInput" type="color">
                   <output id="backgroundNameOutput" for="backgroundInput">Black</output>
                 </div>
-              </label>
+              </div>
             </div>
 
-            <div class="background-presets" id="backgroundPresets" aria-label="Background presets">
-              <button class="background-preset" type="button" data-background="#000000" data-accent="#f8fafc" title="Black" aria-label="Use black background"></button>
-              <button class="background-preset" type="button" data-background="#151515" data-accent="#e5e7eb" title="Graphite" aria-label="Use graphite background"></button>
-              <button class="background-preset" type="button" data-background="#0f172a" data-accent="#38bdf8" title="Ocean" aria-label="Use ocean background"></button>
-              <button class="background-preset" type="button" data-background="#1f2937" data-accent="#34d399" title="Forest" aria-label="Use forest background"></button>
-              <button class="background-preset" type="button" data-background="#2d1b69" data-accent="#fbbf24" title="Violet" aria-label="Use violet background"></button>
+            <div class="field" id="solidPresetsField">
+              <span class="field-label">Solid presets</span>
+              <div class="background-presets" id="backgroundPresets" aria-label="Background presets">
+                <button class="background-preset" type="button" data-background="#090b10" data-accent="#f8fafc" title="Obsidian" aria-label="Use obsidian background"></button>
+                <button class="background-preset" type="button" data-background="#151821" data-accent="#e2e8f0" title="Graphite" aria-label="Use graphite background"></button>
+                <button class="background-preset" type="button" data-background="#0b162c" data-accent="#38bdf8" title="Ocean" aria-label="Use ocean background"></button>
+                <button class="background-preset" type="button" data-background="#0d1f1a" data-accent="#34d399" title="Forest" aria-label="Use forest background"></button>
+                <button class="background-preset" type="button" data-background="#1e1338" data-accent="#c084fc" title="Violet" aria-label="Use violet background"></button>
+                <button class="background-preset" type="button" data-background="#27121b" data-accent="#fb7185" title="Velvet Rose" aria-label="Use velvet rose background"></button>
+              </div>
             </div>
 
-            <label class="field">
-              <span>Image URL</span>
+            <div class="gradient-controls" id="gradientControls" hidden>
+              <div class="gradient-preview-bar" id="gradientPreviewBar">
+                <span class="gradient-preview-label" id="gradientPreviewLabel">135° · 3-point</span>
+                <div class="gradient-preview-actions">
+                  <button class="gradient-swap-button" id="toggleGradientPointsButton" type="button" title="Switch between 2-point and 3-point gradient">3-point</button>
+                  <button class="gradient-swap-button" id="swapGradientColorsButton" type="button" title="Reverse gradient direction" aria-label="Reverse gradient colors">Reverse</button>
+                </div>
+              </div>
+
+              <div class="gradient-stops-grid" id="gradientStopsGrid">
+                <div class="field">
+                  <label class="field-label" for="gradientStartInput">Color 1</label>
+                  <div class="color-control compact-color-control">
+                    <input id="gradientStartInput" type="color" value="#090d1f">
+                    <output id="gradientStartNameOutput" for="gradientStartInput">Black</output>
+                  </div>
+                </div>
+                <div class="field" id="gradientMidField">
+                  <label class="field-label" for="gradientMidInput">Color 2</label>
+                  <div class="color-control compact-color-control">
+                    <input id="gradientMidInput" type="color" value="#1e1b4b">
+                    <output id="gradientMidNameOutput" for="gradientMidInput">Indigo</output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="gradientEndInput">Color 3</label>
+                  <div class="color-control compact-color-control">
+                    <input id="gradientEndInput" type="color" value="#4c1d95">
+                    <output id="gradientEndNameOutput" for="gradientEndInput">Violet</output>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-row range-row">
+                <label class="field" for="gradientAngleInput">
+                  <span class="field-label">Gradient angle</span>
+                  <input id="gradientAngleInput" type="range" min="0" max="360" step="1" value="135">
+                </label>
+                <div class="range-output range-output-unit">
+                  <input class="range-output-input" id="gradientAngleOutput" type="number" min="0" max="360" step="1" value="135" inputmode="numeric" aria-label="Gradient angle value">
+                  <span aria-hidden="true">°</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">3-point gradient presets</span>
+                <div class="gradient-presets" id="gradientPresets" aria-label="Gradient presets">
+                  <button class="gradient-preset" type="button" data-start="#090d1f" data-mid="#1e1b4b" data-end="#4c1d95" data-angle="135" data-accent="#a78bfa" title="Midnight Indigo" aria-label="Use Midnight Indigo gradient"></button>
+                  <button class="gradient-preset" type="button" data-start="#041524" data-mid="#0c4a6e" data-end="#155e75" data-angle="145" data-accent="#38bdf8" title="Deep Ocean" aria-label="Use Deep Ocean gradient"></button>
+                  <button class="gradient-preset" type="button" data-start="#051c17" data-mid="#0f4c45" data-end="#115e59" data-angle="130" data-accent="#34d399" title="Aurora Emerald" aria-label="Use Aurora Emerald gradient"></button>
+                  <button class="gradient-preset" type="button" data-start="#1f0d24" data-mid="#6b1d45" data-end="#9a3412" data-angle="135" data-accent="#fb923c" title="Ember Dusk" aria-label="Use Ember Dusk gradient"></button>
+                  <button class="gradient-preset" type="button" data-start="#0f172a" data-mid="#4c1d95" data-end="#9d174d" data-angle="125" data-accent="#f472b6" title="Nebula Rose" aria-label="Use Nebula Rose gradient"></button>
+                  <button class="gradient-preset" type="button" data-start="#dbeafe" data-mid="#ede9fe" data-end="#fce7f3" data-angle="135" data-accent="#6366f1" title="Soft Dawn" aria-label="Use Soft Dawn gradient"></button>
+                </div>
+              </div>
+            </div>
+
+            <label class="field" for="backgroundImageInput">
+              <span class="field-label">Wallpaper URL</span>
               <input id="backgroundImageInput" type="text" inputmode="url" placeholder="https://...">
             </label>
 
-            <div class="panel-actions stacked">
-              <button class="secondary-button" id="uploadBackgroundButton" type="button">Upload local background image</button>
-              <button class="secondary-button" id="clearBackgroundButton" type="button">Clear image</button>
-              <input id="backgroundFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <div class="button-pair">
+              <label class="secondary-button file-upload-label" id="uploadBackgroundButton" for="backgroundFileInput" role="button" tabindex="0">Upload wallpaper</label>
+              <button class="secondary-button" id="clearBackgroundButton" type="button">Clear</button>
             </div>
+            <input id="backgroundFileInput" class="visually-hidden" type="file" accept="image/*" tabindex="-1">
 
             <div class="field-row range-row">
               <label class="field" for="wallpaperDimLevelInput">
-                <span>Wallpaper dim level</span>
+                <span class="field-label">Wallpaper dim</span>
                 <input id="wallpaperDimLevelInput" type="range" min="0" max="80" step="1">
               </label>
-              <output class="range-output" id="wallpaperDimLevelOutput" for="wallpaperDimLevelInput">58%</output>
+              <div class="range-output range-output-unit">
+                <input class="range-output-input" id="wallpaperDimLevelOutput" type="number" min="0" max="80" step="1" value="58" inputmode="numeric" aria-label="Wallpaper dim percent">
+                <span aria-hidden="true">%</span>
+              </div>
             </div>
           </div>
 
           <div class="settings-section">
-            <strong>Top links</strong>
-            <label class="switch-field">
-              <input id="topLinksInput" type="checkbox">
-              <span>Show top links</span>
-            </label>
+            <strong class="section-heading">Top links</strong>
+            <div class="switch-group">
+              <label class="switch-field" for="topLinksInput">
+                <span>Show top links</span>
+                <input class="toggle-switch" id="topLinksInput" type="checkbox">
+              </label>
+            </div>
 
             <div class="field-row">
-              <label class="field">
-                <span>First label</span>
+              <label class="field" for="topLinkOneLabelInput">
+                <span class="field-label">First label</span>
                 <input id="topLinkOneLabelInput" type="text" maxlength="18" placeholder="Gmail">
               </label>
-              <label class="field">
-                <span>First URL</span>
+              <label class="field" for="topLinkOneUrlInput">
+                <span class="field-label">First URL</span>
                 <input id="topLinkOneUrlInput" type="text" inputmode="url" placeholder="mail.google.com">
               </label>
             </div>
 
             <div class="field-row">
-              <label class="field">
-                <span>Second label</span>
+              <label class="field" for="topLinkTwoLabelInput">
+                <span class="field-label">Second label</span>
                 <input id="topLinkTwoLabelInput" type="text" maxlength="18" placeholder="Images">
               </label>
-              <label class="field">
-                <span>Second URL</span>
+              <label class="field" for="topLinkTwoUrlInput">
+                <span class="field-label">Second URL</span>
                 <input id="topLinkTwoUrlInput" type="text" inputmode="url" placeholder="images.google.com">
               </label>
             </div>
           </div>
 
           <div class="settings-section weather-settings">
-            <strong>Weather</strong>
-            <label class="field">
-              <span>City</span>
+            <strong class="section-heading">Weather</strong>
+            <label class="field" for="weatherCityInput">
+              <span class="field-label">City</span>
               <input id="weatherCityInput" type="text" maxlength="80" placeholder="Dhaka">
             </label>
             <div class="field-row">
-              <label class="field">
-                <span>Temperature</span>
+              <label class="field" for="weatherUnitInput">
+                <span class="field-label">Temperature</span>
                 <select id="weatherUnitInput">
-                  <option value="celsius">Celsius</option>
-                  <option value="fahrenheit">Fahrenheit</option>
+                  <option value="celsius">Celsius (°C)</option>
+                  <option value="fahrenheit">Fahrenheit (°F)</option>
                 </select>
               </label>
               <button class="secondary-button weather-action" id="saveWeatherCityButton" type="button">Use city</button>
             </div>
-            <button class="secondary-button" id="useWeatherLocationButton" type="button">Use my location</button>
-            <small class="weather-attribution">Weather data by Open-Meteo</small>
+            <button class="secondary-button full-width" id="useWeatherLocationButton" type="button">Use my current location</button>
+            <small class="weather-attribution">Weather data provided by Open-Meteo</small>
           </div>
         </form>
 
         <div class="panel-view" id="backupView" data-panel-view="backup">
           <div class="settings-section">
-            <strong>Data</strong>
+            <strong class="section-heading">Backup &amp; Portability</strong>
+            <p class="section-description">Export your Tabio shortcuts, groups, theme, tasks, and notes into a portable JSON file, or restore a previous backup.</p>
             <div class="panel-actions stacked">
-              <button class="secondary-button" id="exportButton" type="button">Export JSON</button>
-              <button class="secondary-button" id="importButton" type="button">Import JSON</button>
-              <button class="danger-button" id="resetButton" type="button">Reset all</button>
+              <button class="secondary-button" id="exportButton" type="button">Export JSON backup</button>
+              <button class="secondary-button" id="importButton" type="button">Import JSON backup</button>
             </div>
             <input id="importFileInput" type="file" accept="application/json,.json" hidden>
           </div>
-        </div>
 
+          <div class="settings-section danger-section">
+            <strong class="section-heading">Danger zone</strong>
+            <p class="section-description">Restore Tabio to its fresh starter state. Export a backup first if you want to keep your setup.</p>
+            <button class="danger-button full-width" id="resetButton" type="button">Reset all Tabio data</button>
+          </div>
+        </div>
       </div>
     </aside>
 
     <div class="organizer-scrim" id="organizerScrim" hidden></div>
     <section class="organizer-window" id="organizerWindow" aria-hidden="true" aria-label="Tasks and notes" inert>
       <header class="organizer-header">
-        <div>
-          <strong>Focus</strong>
-          <span>Tasks and quick notes</span>
+        <div class="organizer-title-wrap">
+          <span class="organizer-badge" id="organizerBadge" aria-hidden="true"></span>
+          <div class="organizer-heading">
+            <strong>Focus</strong>
+            <span id="organizerSubtitle">Stay clear and organized</span>
+          </div>
         </div>
-        <button class="icon-button" id="closeOrganizerButton" type="button" title="Close" aria-label="Close tasks and notes"></button>
+        <button class="icon-button panel-close" id="closeOrganizerButton" type="button" title="Close (Esc)" aria-label="Close tasks and notes"></button>
       </header>
+
       <nav class="organizer-tabs" role="tablist" aria-label="Focus tools">
-        <button class="panel-tab is-active" id="organizerTasksTab" type="button" role="tab" aria-controls="tasksView" aria-selected="true"><span>Tasks</span><span class="organizer-count" id="taskCount">0</span></button>
-        <button class="panel-tab" id="organizerNotesTab" type="button" role="tab" aria-controls="notesView" aria-selected="false">Notes</button>
+        <button class="panel-tab is-active" id="organizerTasksTab" type="button" role="tab" aria-controls="tasksView" aria-selected="true">
+          <span class="tab-icon" id="tasksTabIcon" aria-hidden="true"></span>
+          <span>Tasks</span>
+          <span class="organizer-count" id="taskCount">0</span>
+        </button>
+        <button class="panel-tab" id="organizerNotesTab" type="button" role="tab" aria-controls="notesView" aria-selected="false">
+          <span class="tab-icon" id="notesTabIcon" aria-hidden="true"></span>
+          <span>Notes</span>
+          <span class="organizer-count" id="noteCount">0</span>
+        </button>
       </nav>
+
       <div class="organizer-body">
         <section class="organizer-view is-active tasks-view" id="tasksView" role="tabpanel" aria-label="To-do list">
+          <div class="task-progress-card" id="taskProgressCard" hidden>
+            <div class="task-progress-head">
+              <span id="taskProgressLabel">0 of 0 completed</span>
+              <strong id="taskProgressPercent">0%</strong>
+            </div>
+            <div class="task-progress-track" aria-hidden="true">
+              <div class="task-progress-fill" id="taskProgressFill"></div>
+            </div>
+          </div>
+
           <form class="task-entry" id="taskForm" autocomplete="off">
             <label class="visually-hidden" for="taskInput">Add a task</label>
-            <input id="taskInput" type="text" maxlength="120" placeholder="Add a task...">
-            <button class="primary-button" type="submit" aria-label="Add task">Add</button>
+            <input id="taskInput" type="text" maxlength="120" placeholder="What needs to get done?">
+            <button class="primary-button task-submit-btn" type="submit" aria-label="Add task">Add</button>
           </form>
+
+          <div class="task-controls-bar" id="taskControlsBar" hidden>
+            <div class="task-filters" id="taskFilters" role="tablist" aria-label="Filter tasks">
+              <button class="filter-chip is-active" type="button" role="tab" aria-selected="true" data-task-filter="all">All</button>
+              <button class="filter-chip" type="button" role="tab" aria-selected="false" data-task-filter="active">Active</button>
+              <button class="filter-chip" type="button" role="tab" aria-selected="false" data-task-filter="completed">Done</button>
+            </div>
+            <button class="clear-link-button" id="clearCompletedTasksButton" type="button" hidden>Clear done</button>
+          </div>
+
           <div class="task-surface">
             <ul class="task-list" id="taskList" aria-live="polite"></ul>
             <div class="task-empty" id="taskEmpty">
-              <svg viewBox="0 0 180 150" fill="none" aria-hidden="true">
-                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
-                  <path d="M30 21h112a7 7 0 0 1 0 14H39a16 16 0 0 0 0 32h103a7 7 0 0 1 0 14H30a16 16 0 0 1 0-32h101"/>
-                  <path d="M29 49h109a7 7 0 0 1 0 14H40a16 16 0 0 0 0 32h102a7 7 0 0 1 0 14H30a16 16 0 0 1 0-32h102"/>
-                  <path d="M30 105h112a7 7 0 0 1 0 14H39a16 16 0 0 0 0 32h103a7 7 0 0 0 0-14H30a16 16 0 0 1 0-32Z" transform="translate(0 -13)"/>
-                  <path d="m153 24 16 32v72a8 8 0 0 1-16 0V56l16-32Z"/>
-                  <path d="M153 56h16M153 119h16M158 34h6M74 31h55M84 59h42M73 77h54M83 105h45M72 131h56"/>
-                </g>
-              </svg>
-              <p>Your tasks will appear here.</p>
+              <div class="empty-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <strong id="taskEmptyTitle">All clear for now</strong>
+              <p id="taskEmptyCopy">Capture a quick task above to keep your day moving.</p>
             </div>
           </div>
-          <button class="text-button clear-completed" id="clearCompletedTasksButton" type="button">Clear completed</button>
         </section>
+
         <section class="organizer-view notes-view" id="notesView" role="tabpanel" aria-label="Quick notes" hidden>
           <div class="notes-toolbar">
-            <strong>Your notes</strong>
-            <button class="primary-button add-note-button" id="addNoteButton" type="button">+ Add note</button>
+            <div class="notes-search-wrap">
+              <span class="notes-search-icon" id="notesSearchIcon" aria-hidden="true"></span>
+              <input id="notesSearchInput" type="search" maxlength="60" placeholder="Search notes..." aria-label="Search notes">
+            </div>
+            <button class="primary-button add-note-button" id="addNoteButton" type="button">+ New</button>
           </div>
+
           <div class="notes-grid" id="notesGrid" aria-label="Saved notes"></div>
-          <span class="notes-save-status" id="notesSaveStatus" role="status">Saved automatically</span>
+
+          <div class="notes-footer">
+            <span class="notes-save-indicator">
+              <span class="save-dot" id="notesSaveDot" aria-hidden="true"></span>
+              <span class="notes-save-status" id="notesSaveStatus" role="status">Saved automatically</span>
+            </span>
+          </div>
         </section>
       </div>
     </section>
