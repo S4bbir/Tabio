@@ -2,7 +2,7 @@
 
 A Manifest V3 Chrome extension that replaces the New Tab page with a refined, frosted-glass shortcut launcher and productivity workspace.
 
-![Tabio New Tab Preview](store-assets/screenshot-1-home.png)
+![Tabio New Tab Preview](store-assets/screenshot-1-home.png?v=2)
 
 ## Features
 
