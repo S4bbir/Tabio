@@ -41,3 +41,7 @@ Open a new tab after loading it.
 - `app.js` — State storage/migration, shortcuts, groups, settings, weather, tasks, notes, import/export, and search.
 - `focus-overlay.js` — Shadow-DOM Focus drawer (Tasks & Notes) accessible on websites.
 - `assets/icon-*.png` — Extension icons.
+
+## Support Tabio
+
+Tabio is free. If it helps you, you can [support it on SupportKori](https://www.supportkori.com/s4bbir) with a card, bKash or Nagad.
